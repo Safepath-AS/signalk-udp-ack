@@ -1,0 +1,23 @@
+{
+  "name": "signalk-udp-ack",
+  "version": "1.0.0",
+  "description": "Routinely send pre-configured message over UDP",
+  "main": "plugins/index.js",
+  "author": "Norseye",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Safepath-AS/signalk-udp-ack.git"
+  },
+  "homepage": "https://github.com/Safepath-AS/signalk-udp-ack",
+  "keywords": [
+    "signalk-node-server-plugin"
+  ],
+  "signalk-plugin-enabled-by-default": false,
+  "signalk": {
+    "displayName": "UDP ACK"
+  },
+  "dependencies": {
+    "fast-jwt": "^6.2.4"
+  }
+}
