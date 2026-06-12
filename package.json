@@ -1,6 +1,6 @@
 {
   "name": "signalk-udp-ack",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Routinely send pre-configured message over UDP",
   "main": "plugins/index.js",
   "author": "Norseye",
