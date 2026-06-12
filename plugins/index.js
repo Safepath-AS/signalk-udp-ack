@@ -10,10 +10,7 @@ module.exports = (app) => {
     name: "UDP ACK",
     description: "Routinely send pre-configured message over UDP",
     start: (settings, restartPlugin) => {
-      app.debug(
-        `Sending message '${settings.message}' to ${settings.host}:${settings.port} every ${settings.repeat_seconds} seconds`
-      );
-
+      app.debug("Starting");
       socket = dgram.createSocket("udp4");
 
       const signSync = settings.jwtSecret
@@ -25,10 +22,12 @@ module.exports = (app) => {
         : undefined;
 
       const send = () => {
-        const message =
+        const subject =
           signSync?.({ sub: settings.message }) ?? settings.message;
+        const message = `ACK ${subject}`;
 
-        socket.send(message, settings.port, settings.host);
+        socket.send(message + "\n", settings.port, settings.host);
+        app.debug(`Sent '${message}' to ${settings.host}:${settings.port}`);
       };
 
       send();
